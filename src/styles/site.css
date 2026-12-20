@@ -317,3 +317,93 @@ pre.scratchblocks {
 .panel__icon {
   float: inline-end;
 }
+
+/* The theme keeps the nav links on one row that scrolls sideways, which hides
+   the last of them on a tablet, and in French on a laptop too. Wrap them. */
+@media (width >= 640px) {
+  .at-nav-links {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    overflow: visible;
+    mask-image: none;
+    animation: none;
+  }
+}
+
+/* Lessons are printed for class: the text, in black at a book's size, without
+   the decorative banner and card pictures. */
+@media print {
+  :root,
+  :root[data-theme="dark"] {
+    color-scheme: light;
+
+    --at-bg: white;
+    --at-font-size-base: 10.5pt;
+    --at-font-size-h1: 20pt;
+    --at-font-size-h2: 15pt;
+    --at-font-size-h3: 12.5pt;
+    --at-line-height: 1.4;
+  }
+
+  .breadcrumbs,
+  .about-nav,
+  .at-hero-image,
+  .at-card-image-frame,
+  .embed {
+    display: none;
+  }
+
+  .at-hero,
+  .at-hero-content {
+    display: block;
+    min-height: 0;
+    background: none;
+  }
+
+  .at-hero-title {
+    max-inline-size: none;
+    padding-block: 0 0.5rem;
+    color: black;
+    font-size: var(--at-font-size-h1);
+    text-shadow: none;
+  }
+
+  .at-hero-title,
+  .at-hero-title::after {
+    animation: none;
+  }
+
+  img.figure,
+  figure.figure {
+    max-width: min(100%, 22rem);
+  }
+
+  img.figure,
+  figure.figure img {
+    width: auto;
+    max-height: 20rem;
+    margin-block: 0.5rem;
+  }
+
+  .panel {
+    margin-block: 0.375rem;
+  }
+
+  .panel > summary {
+    padding-block: 0.25rem;
+  }
+
+  h2,
+  h3,
+  h4,
+  summary {
+    break-after: avoid;
+  }
+
+  figure,
+  img,
+  tr,
+  .at-card {
+    break-inside: avoid;
+  }
+}
