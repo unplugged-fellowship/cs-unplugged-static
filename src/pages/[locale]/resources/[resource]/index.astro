@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import Doc from "../../../../components/Doc.astro";
+import TableWrap from "../../../../components/TableWrap.astro";
 import Page from "../../../../layouts/Page.astro";
 import { LOCALES, type Locale } from "../../../../lib/content";
 import {
@@ -70,22 +71,24 @@ const label = (option: Resource["options"][number], value: string) =>
   </dl>
 
   <h2>{_("Download")}</h2>
-  <table data-pagefind-ignore>
-    <thead>
-      <tr>
-        {resource.options.map((option) => <th>{_(option.label)}</th>)}
-        <th>{_("PDF")}</th>
-      </tr>
-    </thead>
-    <tbody>
-      {resource.files.map((file) => <tr>
-        {resource.options.map((option) => <td>{label(option, file.options[option.name]!)}</td>)}
-        <td>
-          <a href={fileUrl(resource, file.filename)} data-external>
-            {_("Download")} ({megabytes(file.bytes)})
-          </a>
-        </td>
-      </tr>)}
-    </tbody>
-  </table>
+  <TableWrap label={_("Download")}>
+    <table data-pagefind-ignore>
+      <thead>
+        <tr>
+          {resource.options.map((option) => <th>{_(option.label)}</th>)}
+          <th>{_("PDF")}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {resource.files.map((file) => <tr>
+          {resource.options.map((option) => <td>{label(option, file.options[option.name]!)}</td>)}
+          <td>
+            <a href={fileUrl(resource, file.filename)} data-external>
+              {_("Download")} ({megabytes(file.bytes)})
+            </a>
+          </td>
+        </tr>)}
+      </tbody>
+    </table>
+  </TableWrap>
 </Page>

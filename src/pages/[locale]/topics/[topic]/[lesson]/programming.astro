@@ -1,4 +1,5 @@
 ---
+import TableWrap from "../../../../../components/TableWrap.astro";
 import Page from "../../../../../layouts/Page.astro";
 import type { Lesson, Locale, Topic } from "../../../../../lib/content";
 import { editorChallenges, lessonCrumbs, lessonPaths } from "../../../../../lib/paths";
@@ -31,26 +32,28 @@ const { topic, lesson } = Astro.props as { topic: Topic; lesson: Lesson };
       </>
     )}
   </p>
-  <table>
-    <thead>
-      <tr>
-        <th>{_("Number")}</th>
-        <th>{_("Challenge").trim()}</th>
-        <th>{_("Level")}</th>
-        <th>{_("Languages")}</th>
-      </tr>
-    </thead>
-    <tbody>
-      {lesson.challenges.map((challenge) => <tr>
-        <td>{challenge.set}.{challenge.number}</td>
-        <td>
-          <a href={challengeUrl(locale, challenge)}>{challenge.title}</a>
-        </td>
-        <td>{challenge.difficulty.name}</td>
-        <td>
-          {challenge.languages.map((language) => language.name).join(", ")}
-        </td>
-      </tr>)}
-    </tbody>
-  </table>
+  <TableWrap label={lesson.title}>
+    <table>
+      <thead>
+        <tr>
+          <th>{_("Number")}</th>
+          <th>{_("Challenge").trim()}</th>
+          <th>{_("Level")}</th>
+          <th>{_("Languages")}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {lesson.challenges.map((challenge) => <tr>
+          <td>{challenge.set}.{challenge.number}</td>
+          <td>
+            <a href={challengeUrl(locale, challenge)}>{challenge.title}</a>
+          </td>
+          <td>{challenge.difficulty.name}</td>
+          <td>
+            {challenge.languages.map((language) => language.name).join(", ")}
+          </td>
+        </tr>)}
+      </tbody>
+    </table>
+  </TableWrap>
 </Page>

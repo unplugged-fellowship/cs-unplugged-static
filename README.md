@@ -78,7 +78,9 @@ public URL of the bucket that holds the printable PDFs.
   `{iframe}`, `{video}`, `{glossary-link}`) are components in
   `src/components/verto/`.
 - Every page keeps the URL it had on the Django site. `public/_redirects` holds
-  the few server-side redirects for URLs that were already deprecated.
+  the server-side redirects: addresses with no language, URLs that were already
+  deprecated, and Scratch-only lessons, which have no code editor page.
+- A missing page gets its language's 404 page (`src/components/NotFound.astro`).
 - Programming challenges run in the browser. `src/lib/runner/` loads
   [Pyodide](https://pyodide.org) in a Web Worker, served from this site's own
   origin, and stops an infinite loop by terminating the worker. Attempts are

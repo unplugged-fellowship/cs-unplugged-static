@@ -8,6 +8,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: src/components/GeneralPage.astro
+#: src/pages/[locale]/plugging-it-in/[page].astro
 #: src/site-config.ts
 msgid "About"
 msgstr ""
@@ -29,6 +30,7 @@ msgid "Topic"
 msgstr ""
 
 #: src/components/LessonMeta.astro
+#: src/components/NotFound.astro
 #: src/lib/paths.ts
 #: src/pages/[locale]/index.astro
 #: src/pages/[locale]/topics/[topic]/index.astro
@@ -55,6 +57,42 @@ msgstr ""
 
 #: src/components/LessonMeta.astro
 msgid "Curriculum Areas"
+msgstr ""
+
+#: src/components/NotFound.astro
+msgid "Page not found"
+msgstr ""
+
+#: src/components/NotFound.astro
+msgid "We are sorry but we could not find a page for the link you provided."
+msgstr ""
+
+#: src/components/NotFound.astro
+msgid "You may find one of the links below useful:"
+msgstr ""
+
+#: src/components/NotFound.astro
+msgid "Homepage"
+msgstr ""
+
+#: src/components/NotFound.astro
+#: src/pages/[locale]/index.astro
+#: src/pages/[locale]/resources/[resource]/generate.astro
+#: src/pages/[locale]/resources/[resource]/index.astro
+#: src/pages/[locale]/resources/index.astro
+#: src/pages/[locale]/topics/[topic]/[lesson]/index.astro
+#: src/site-config.ts
+msgid "Printables"
+msgstr ""
+
+#: src/components/NotFound.astro
+#: src/pages/[locale]/search.astro
+#: src/site-config.ts
+msgid "Search"
+msgstr ""
+
+#: src/components/NotFound.astro
+msgid "Classic CS Unplugged"
 msgstr ""
 
 #: src/components/Outcomes.astro
@@ -365,15 +403,6 @@ msgid "For educators"
 msgstr ""
 
 #: src/pages/[locale]/index.astro
-#: src/pages/[locale]/resources/[resource]/generate.astro
-#: src/pages/[locale]/resources/[resource]/index.astro
-#: src/pages/[locale]/resources/index.astro
-#: src/pages/[locale]/topics/[topic]/[lesson]/index.astro
-#: src/site-config.ts
-msgid "Printables"
-msgstr ""
-
-#: src/pages/[locale]/index.astro
 #: src/pages/[locale]/topics/[topic]/index.astro
 #: src/pages/[locale]/topics/curriculum-integrations.astro
 #: src/pages/[locale]/topics/index.astro
@@ -401,6 +430,7 @@ msgid "For students and families"
 msgstr ""
 
 #: src/pages/[locale]/index.astro
+#: src/pages/[locale]/plugging-it-in/[page].astro
 #: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/[challenge]/[language].astro
 #: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/index.astro
 #: src/pages/[locale]/plugging-it-in/index.astro
@@ -512,6 +542,15 @@ msgid "Programming challenges for the unplugged lesson"
 msgstr ""
 
 #: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/index.astro
+msgid "How the block-based editor differs from Scratch"
+msgstr ""
+
+#: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/index.astro
+#: src/pages/[locale]/topics/[topic]/[lesson]/programming.astro
+msgid "Programming challenges"
+msgstr ""
+
+#: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/index.astro
 #: src/pages/[locale]/topics/[topic]/[lesson]/programming.astro
 msgid "Number"
 msgstr ""
@@ -527,6 +566,10 @@ msgstr ""
 
 #: src/pages/[locale]/plugging-it-in/index.astro
 msgid "Programming challenges that follow on from the unplugged lessons. Your code runs in your own browser; nothing is sent anywhere."
+msgstr ""
+
+#: src/pages/[locale]/plugging-it-in/index.astro
+msgid "More information for educators"
 msgstr ""
 
 #: src/pages/[locale]/plugging-it-in/index.astro
@@ -562,11 +605,6 @@ msgid "Cards and worksheets to print for the unplugged lessons."
 msgstr ""
 
 #: src/pages/[locale]/search.astro
-#: src/site-config.ts
-msgid "Search"
-msgstr ""
-
-#: src/pages/[locale]/search.astro
 msgid "Search lessons, challenges and printables"
 msgstr ""
 
@@ -594,10 +632,6 @@ msgstr ""
 #: src/pages/[locale]/topics/[topic]/[lesson]/index.astro
 #: src/pages/[locale]/topics/[topic]/index.astro
 msgid "Computational Thinking"
-msgstr ""
-
-#: src/pages/[locale]/topics/[topic]/[lesson]/programming.astro
-msgid "Programming challenges"
 msgstr ""
 
 #: src/pages/[locale]/topics/[topic]/[lesson]/programming.astro

@@ -1,0 +1,15 @@
+---
+// The scrolling box the theme puts around a Markdown table, for a table
+// written in a template: without it a wide table scrolls the whole page on a
+// phone.
+interface Props {
+  /** Names the region for screen readers. */
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<div class="at-table-wrap" role="region" aria-label={label} tabindex="0">
+  <slot />
+</div>

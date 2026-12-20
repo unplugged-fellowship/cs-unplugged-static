@@ -1,0 +1,13 @@
+---
+// Each other language's 404 page; astro.config.ts moves it to <locale>/404.html.
+import NotFound from "../../components/NotFound.astro";
+import { DEFAULT_LOCALE, type Locale } from "../../lib/content";
+import { localePaths } from "../../lib/paths";
+
+export const getStaticPaths = () =>
+  localePaths().filter(({ params }) => params.locale !== DEFAULT_LOCALE);
+
+const locale = Astro.params.locale as Locale;
+---
+
+<NotFound {locale} />

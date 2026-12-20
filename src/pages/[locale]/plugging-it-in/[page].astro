@@ -1,0 +1,29 @@
+---
+// Upstream's two pages for teachers about the programming challenges.
+import Doc from "../../../components/Doc.astro";
+import Page from "../../../layouts/Page.astro";
+import { type Locale, LOCALES, titleOf } from "../../../lib/content";
+import { heroes } from "../../../lib/heroes";
+import { translator } from "../../../lib/i18n";
+import { url } from "../../../lib/urls";
+
+export const getStaticPaths = () =>
+  LOCALES.flatMap((locale) =>
+    ["about", "block-based-vs-scratch"].map((page) => ({ params: { locale, page } })),
+  );
+
+const { locale, page } = Astro.params as { locale: Locale; page: string };
+const _ = translator(locale);
+const file = `plugging-it-in/${page}`;
+---
+
+<Page
+  {locale}
+  title={titleOf(locale, file)}
+  kind={_("About")}
+  hero={heroes.section("plugging-it-in")}
+  text={file}
+  breadcrumbs={[{ text: _("Plugging it in"), href: url(locale, "plugging-it-in") }]}
+>
+  <Doc {locale} {file} />
+</Page>

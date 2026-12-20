@@ -1,0 +1,26 @@
+---
+// The "page not found" page, with upstream's wording and links.
+import Page from "../layouts/Page.astro";
+import type { Locale } from "../lib/content";
+import { translator } from "../lib/i18n";
+import { url } from "../lib/urls";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const _ = translator(locale);
+---
+
+<Page {locale} title={_("Page not found")} notFound>
+  <p>{_("We are sorry but we could not find a page for the link you provided.")}</p>
+  <p>{_("You may find one of the links below useful:")}</p>
+  <ul>
+    <li><a href={url(locale)}>{_("Homepage")}</a></li>
+    <li><a href={url(locale, "topics")}>{_("Topics")}</a></li>
+    <li><a href={url(locale, "resources")}>{_("Printables")}</a></li>
+    <li><a href={url(locale, "search")}>{_("Search")}</a></li>
+    <li><a href="https://classic.csunplugged.org/">{_("Classic CS Unplugged")}</a></li>
+  </ul>
+</Page>

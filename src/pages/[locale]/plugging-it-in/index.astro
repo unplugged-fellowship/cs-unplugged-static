@@ -5,7 +5,7 @@ import Page from "../../../layouts/Page.astro";
 import { getTopics, type Locale } from "../../../lib/content";
 import { image } from "../../../lib/images";
 import { editorChallenges, localePaths } from "../../../lib/paths";
-import { editorLessonUrl } from "../../../lib/urls";
+import { editorLessonUrl, url } from "../../../lib/urls";
 import { heroes } from "../../../lib/heroes";
 import { translator } from "../../../lib/i18n";
 
@@ -26,6 +26,9 @@ const topics = getTopics(locale).filter((topic) =>
     "Programming challenges that follow on from the unplugged lessons. Your code runs in your own browser; nothing is sent anywhere.",
   )}
 >
+  <p>
+    <a href={url(locale, "plugging-it-in", "about")}>{_("More information for educators")}</a>
+  </p>
   {topics.map((topic) => (
     <>
       <h2>{topic.title}</h2>

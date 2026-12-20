@@ -28,12 +28,25 @@ interface Props {
   text?: string;
   /** The browser script this page runs whose interface strings it needs. */
   strings?: ClientScript;
+  /** A "page not found" page: it has no address of its own, so the language
+   *  links go to each home page, and search engines skip it. */
+  notFound?: boolean;
 }
 
-const { locale, title, description, breadcrumbs = [], kind, hero, text, strings } = Astro.props;
+const {
+  locale,
+  title,
+  description,
+  breadcrumbs = [],
+  kind,
+  hero,
+  text,
+  strings,
+  notFound = false,
+} = Astro.props;
 
 // the same page in each language, which the footer links to
-const rest = Astro.url.pathname.slice(`/${locale}/`.length);
+const rest = notFound ? "" : Astro.url.pathname.slice(`/${locale}/`.length);
 const localeUrl = (other: Locale) => `/${other}/${rest}`;
 const available = LOCALES.filter(
   (other) => other === DEFAULT_LOCALE || !text || isTranslated(other, text),
@@ -49,7 +62,14 @@ const mainAttrs =
   kind && !fallback ? { "data-pagefind-body": "", "data-pagefind-filter": `type:${kind}` } : {};
 ---
 
-<BaseLayout {title} {description} {...siteConfig(locale)} {mainAttrs} {...heroProps}>
+<BaseLayout
+  {title}
+  {description}
+  {...siteConfig(locale)}
+  {mainAttrs}
+  {...heroProps}
+  unlisted={notFound}
+>
   <Fragment slot="head">
     {strings && (
       <script
@@ -61,11 +81,14 @@ const mainAttrs =
       />
     )}
     {fallback && <link rel="canonical" href={absolute(DEFAULT_LOCALE)} />}
-    {available.map((other) => (
-      <link rel="alternate" hreflang={LANGUAGES[other].lang} href={absolute(other)} />
-    ))}
-
-    <link rel="alternate" hreflang="x-default" href={absolute(DEFAULT_LOCALE)} />
+    {!notFound && (
+      <>
+        {available.map((other) => (
+          <link rel="alternate" hreflang={LANGUAGES[other].lang} href={absolute(other)} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={absolute(DEFAULT_LOCALE)} />
+      </>
+    )}
   </Fragment>
   {breadcrumbs.length > 0 && <nav
     class="breadcrumbs"
