@@ -31,6 +31,8 @@ jobs:
       PUBLIC_RESOURCE_BASE_URL: ${{ vars.RESOURCE_BASE_URL || 'http://localhost:8787/static/resources' }}
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       # node and pnpm come from mise.toml, so CI and local machines agree
       - uses: jdx/mise-action@v5.6.2
       - uses: actions/cache@v6.1.0
