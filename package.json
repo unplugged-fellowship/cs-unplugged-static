@@ -26,7 +26,6 @@
     "typecheck": "astro check"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.2.0",
     "@codemirror/commands": "^6.11.2",
     "@codemirror/lang-python": "^6.2.1",
     "@codemirror/language": "^6.13.1",
