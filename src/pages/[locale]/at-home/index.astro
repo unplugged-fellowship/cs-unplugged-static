@@ -32,18 +32,22 @@ const _ = translator(locale);
     <Image src={image("img/topics/searching-algorithms-icon.png")} alt="" />
   </div>
   <CardGrid columns={3}>
-    {getActivities(locale).map((activity) => <Card
-      headingLevel="h2"
-      title={activity.title}
-      href={activityUrl(locale, activity.slug)}
-      image={image(heroes.atHome(activity.slug))}
-      imageAlt=""
-    >
-      {activity.challenges.length > 0 && <Fragment slot="actions">
-        <a href={activityChallengesUrl(locale, activity.slug)}>
-          {_("Arnold's Challenges")}
-        </a>
-      </Fragment>}
-    </Card>)}
+    {getActivities(locale).map((activity) => (
+      <Card
+        headingLevel="h2"
+        title={activity.title}
+        href={activityUrl(locale, activity.slug)}
+        image={image(heroes.atHome(activity.slug))}
+        imageAlt=""
+      >
+        {activity.challenges.length > 0 && (
+          <Fragment slot="actions">
+            <a href={activityChallengesUrl(locale, activity.slug)}>
+              {_("Arnold's Challenges")}
+            </a>
+          </Fragment>
+        )}
+      </Card>
+    ))}
   </CardGrid>
 </Page>

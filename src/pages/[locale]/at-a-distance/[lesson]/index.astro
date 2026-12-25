@@ -42,11 +42,13 @@ const slides = distanceSlidesUrl(locale, lesson);
     <>
       <h3>{_("Supporting Resources")}</h3>
       <ul id="supporting_resources">
-        {lesson.supportingResources.map((resource) => <li>
-          <a href={resource.url} target="_blank">
-            {resource.text}
-          </a>
-        </li>)}
+        {lesson.supportingResources.map((resource) => (
+          <li>
+            <a href={resource.url} target="_blank">
+              {resource.text}
+            </a>
+          </li>
+        ))}
       </ul>
     </>
   )}

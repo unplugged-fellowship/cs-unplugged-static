@@ -38,48 +38,49 @@ const challengesLang = fallbackLang(locale, activityDoc(activity.slug, "challeng
 
   <h2 id="challenges">{_("Challenges")}</h2>
   <ol class="challenges" data-activity={activity.slug}>
-    {activity.challenges.map((challenge) => <li
-      class="challenge"
-      id={`challenge-${challenge.number}`}
-    >
-      <h3>{challenge.title}</h3>
-      <p lang={challengesLang}>{challenge.question}</p>
-      {challenge.image && (
-        <Image
-          src={image(challenge.image)}
-          alt={challenge.imageDescription}
-          lang={challengesLang}
-          class="challenge__image"
-          {...sizing(image(challenge.image), 576)}
-        />
-      )}
-      {challenge.answer !== undefined && <form
-        class="challenge__form"
-        data-number={challenge.number}
-        data-answer={challenge.answer}
-        novalidate
-        hidden
-      >
-        <label for={`challenge-user-input-${challenge.number}`}>
-          {_("Your answer")}
-        </label>
-        <input
-          id={`challenge-user-input-${challenge.number}`}
-          type="text"
-          autocomplete="off"
-          autocapitalize="off"
-          spellcheck="false"
-          placeholder={_("Enter your answer here")}
-          aria-describedby={`challenge-feedback-${challenge.number}`}
-        />
-        <button type="submit">{_("Submit answer")}</button>
-        <p
-          id={`challenge-feedback-${challenge.number}`}
-          class="challenge__feedback"
-          role="status"
-        />
-      </form>}
-    </li>)}
+    {activity.challenges.map((challenge) => (
+      <li class="challenge" id={`challenge-${challenge.number}`}>
+        <h3>{challenge.title}</h3>
+        <p lang={challengesLang}>{challenge.question}</p>
+        {challenge.image && (
+          <Image
+            src={image(challenge.image)}
+            alt={challenge.imageDescription}
+            lang={challengesLang}
+            class="challenge__image"
+            {...sizing(image(challenge.image), 576)}
+          />
+        )}
+        {challenge.answer !== undefined && (
+          <form
+            class="challenge__form"
+            data-number={challenge.number}
+            data-answer={challenge.answer}
+            novalidate
+            hidden
+          >
+            <label for={`challenge-user-input-${challenge.number}`}>
+              {_("Your answer")}
+            </label>
+            <input
+              id={`challenge-user-input-${challenge.number}`}
+              type="text"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder={_("Enter your answer here")}
+              aria-describedby={`challenge-feedback-${challenge.number}`}
+            />
+            <button type="submit">{_("Submit answer")}</button>
+            <p
+              id={`challenge-feedback-${challenge.number}`}
+              class="challenge__feedback"
+              role="status"
+            />
+          </form>
+        )}
+      </li>
+    ))}
   </ol>
   <noscript>
     <p>{_("Your browser needs JavaScript on to check your answers.")}</p>

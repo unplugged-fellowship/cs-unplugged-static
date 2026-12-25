@@ -61,15 +61,17 @@ const principles = url(locale, "principles");
 
   <h2>{_("Lessons")}</h2>
   <CardGrid columns={3}>
-    {getDistanceLessons(locale).map((lesson) => <Card
-      headingLevel="h3"
-      title={lesson.title}
-      href={distanceLessonUrl(locale, lesson)}
-      image={image(heroes.atADistance(lesson.slug))}
-      imageAlt=""
-    >
-      <Suitability {locale} {lesson} />
-    </Card>)}
+    {getDistanceLessons(locale).map((lesson) => (
+      <Card
+        headingLevel="h3"
+        title={lesson.title}
+        href={distanceLessonUrl(locale, lesson)}
+        image={image(heroes.atADistance(lesson.slug))}
+        imageAlt=""
+      >
+        <Suitability {locale} {lesson} />
+      </Card>
+    ))}
   </CardGrid>
 </Page>
 

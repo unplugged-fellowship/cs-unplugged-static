@@ -23,17 +23,17 @@ const boxes = [
 ---
 
 <dl class="suitability">
-  {boxes.map(({ key, value }) => <div
-    class:list={["suitability__box", `suitability__box--${value}`]}
-  >
-    <dt>{key}</dt>
-    <dd>
-      <span class="suitability__icon" aria-hidden="true">
-        {ICONS[value]}
-      </span>
-      {suitabilityLabel(locale, value)}
-    </dd>
-  </div>)}
+  {boxes.map(({ key, value }) => (
+    <div class:list={["suitability__box", `suitability__box--${value}`]}>
+      <dt>{key}</dt>
+      <dd>
+        <span class="suitability__icon" aria-hidden="true">
+          {ICONS[value]}
+        </span>
+        {suitabilityLabel(locale, value)}
+      </dd>
+    </div>
+  ))}
 </dl>
 
 <style>

@@ -38,13 +38,18 @@ const untranslated = terms.filter((term) => !own(term.slug));
       <Doc {locale} file={`glossary/${slug}`} />
     </>
   ))}
-  {untranslated.length > 0 && <Callout type="warning">
-    <strong>
-      {_("The following glossary terms are not yet available in %(language)s. Sorry about that!", {
-        language: LANGUAGES[locale].name,
-      })}
-    </strong>
-  </Callout>}
+  {untranslated.length > 0 && (
+    <Callout type="warning">
+      <strong>
+        {_(
+          "The following glossary terms are not yet available in %(language)s. Sorry about that!",
+          {
+            language: LANGUAGES[locale].name,
+          },
+        )}
+      </strong>
+    </Callout>
+  )}
   {untranslated.map(({ slug, term }) => (
     <>
       <h2 id={slug} lang="en">
