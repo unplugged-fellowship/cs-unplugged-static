@@ -8,7 +8,7 @@ the work of the CS Unplugged team at the
 their contributors. Their source is
 [unplugged-fellowship/cs-unplugged](https://github.com/unplugged-fellowship/cs-unplugged).
 
-**The live site remains [www.csunplugged.org](https://www.csunplugged.org).**
+The live site is still [www.csunplugged.org](https://www.csunplugged.org).
 
 The port serves the same content, at the same addresses, from files built ahead
 of time instead of from a Django server and database. It is built with
@@ -26,7 +26,7 @@ CS Unplugged was founded by Tim Bell, Ian Witten and Michael Fellows. The
 illustrators, developers and translators who made the material and the website,
 and
 [the original repository](https://github.com/unplugged-fellowship/cs-unplugged/graphs/contributors)
-has the history of their work, which this one does not carry.
+has the history of their work, which this repository does not include.
 
 These parts come from that repository:
 
@@ -95,8 +95,8 @@ public URL of the bucket that holds the printable PDFs.
   the blocks generate Python for the same runner.
 - Every lesson, whichever section it is in, is described the same way by
   `src/lib/lessons.ts` and shown by `src/components/LessonMeta.astro`, whose
-  values are also the search filters. What the Django site never recorded for
-  the at-home and at-a-distance lessons is in
+  values are also the search filters. The details that the Django site did not
+  record for the at-home and at-a-distance lessons are in
   `src/content/structure/lesson-metadata.yaml`.
 - Search is [Pagefind](https://pagefind.app), with a content-type filter, at
   `/<locale>/search/`. Pagefind indexes each language separately, by the page's
@@ -149,8 +149,8 @@ and YAML, and the English catalogue) to each language's directory, and
 `.github/workflows/crowdin.yml` syncs nightly: it uploads the English, then
 opens one pull request with every language's approved translations.
 
-Translations happen in the Django repository, and this workflow does nothing. A
-Crowdin project manager would switch the project over, once:
+For now, translations happen in the Django repository, so this workflow does
+nothing. A Crowdin project manager would switch the project over, once:
 
 1. Set the workflow's variable and secret (its header lists them).
 2. Upload this repository's sources and the existing translations, so they are
@@ -188,7 +188,7 @@ and speaker-notes PDFs go to the printables bucket: upload `out/slides/` to
 ## Printables
 
 The PDFs are generated offline by the Django site's own generator classes and
-served from a bucket; they are never committed and never part of the built site.
+served from a bucket. They are not committed or included in the built site.
 
 ```bash
 uv run scripts/printables/generate.py <path to the original repository>/csunplugged <resource-slug>
