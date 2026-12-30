@@ -1,7 +1,8 @@
 # CS Unplugged (static site)
 
-Static Astro port of csunplugged.org. The README covers the commands and how the
-content, runner, printables and deploy fit together; read it first.
+Static Astro port of csunplugged.org. The README covers the commands and deploy,
+and `docs/` how the content, runner and printables fit together; read them
+first.
 
 ## Conventions
 
@@ -13,7 +14,7 @@ content, runner, printables and deploy fit together; read it first.
 - `src/content/` is ported content, excluded from the formatter. Keep its layout
   (structure YAML beside per-locale text) so the Crowdin mapping holds
 - Interface text goes through `t()`/`translator()` from `src/lib/i18n.ts`, keyed
-  by upstream's msgid where upstream had the string (README, "Translations");
+  by upstream's msgid where upstream had the string (`docs/translations.md`);
   never hardcode English in a template. After adding or changing a string, run
   `pnpm run i18n:extract`
 - Don't run `port:translations` once Crowdin syncs with this repo: Crowdin owns

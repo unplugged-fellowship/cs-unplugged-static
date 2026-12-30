@@ -15,7 +15,7 @@ ordinal: 1000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Translators work on Crowdin (translate.csunplugged.org), through the Django repository. This repository has the config (crowdin.yml) and a nightly sync workflow (.github/workflows/crowdin.yml), but the workflow does nothing until the project is pointed here, and that switch-over needs a Crowdin project manager from the UC team (README, "Translations" > "Crowdin", has the steps). Until then the translations are a one-off port from the Django repository and English edits here never reach translators.
+Translators work on Crowdin (crowdin.com/project/cs-unplugged), through the Django repository. This repository has the config (crowdin.yml) and a nightly sync workflow (.github/workflows/crowdin.yml), but the workflow does nothing until the project is pointed here, and that switch-over needs a Crowdin project manager from the UC team (docs/translations.md, "Crowdin", has the steps). Until then the translations are a one-off port from the Django repository and English edits here never reach translators.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
