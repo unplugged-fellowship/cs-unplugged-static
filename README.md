@@ -6,7 +6,7 @@ lessons, activities, illustrations, translations and the original website are
 the work of the CS Unplugged team at the
 [University of Canterbury](https://www.canterbury.ac.nz/), New Zealand, and
 their contributors. Their source is
-[uccser/cs-unplugged](https://github.com/uccser/cs-unplugged).
+[unplugged-fellowship/cs-unplugged](https://github.com/unplugged-fellowship/cs-unplugged).
 
 **The live site remains [www.csunplugged.org](https://www.csunplugged.org).**
 
@@ -25,7 +25,7 @@ CS Unplugged was founded by Tim Bell, Ian Witten and Michael Fellows. The
 [people page](https://www.csunplugged.org/en/people/) names the writers,
 illustrators, developers and translators who made the material and the website,
 and
-[the original repository](https://github.com/uccser/cs-unplugged/graphs/contributors)
+[the original repository](https://github.com/unplugged-fellowship/cs-unplugged/graphs/contributors)
 has the history of their work, which this one does not carry.
 
 These parts come from that repository:
@@ -53,7 +53,7 @@ The port changed these things:
 
 Please report problems with the port here, and problems with the lessons or the
 live site to
-[the original project](https://github.com/uccser/cs-unplugged/issues).
+[the original project](https://github.com/unplugged-fellowship/cs-unplugged/issues).
 
 ## Commands
 
@@ -105,7 +105,7 @@ public URL of the bucket that holds the printable PDFs.
 ## Porting a topic
 
 ```bash
-pnpm run port <path to uccser/cs-unplugged>/csunplugged <topic-slug>
+pnpm run port <path to the original repository>/csunplugged <topic-slug>
 ```
 
 The script (`scripts/port-topic.ts`) copies the topic's structure YAML and test
@@ -142,11 +142,11 @@ Crowdin's names (`zh_Hans`).
 
 ### Crowdin
 
-The CS Unplugged translators work on Crowdin
-([translate.csunplugged.org](https://translate.csunplugged.org)). This
-repository is ready to sync with it: `crowdin.yml` maps the English files (the
-content MDX and YAML, and the English catalogue) to each language's directory,
-and `.github/workflows/crowdin.yml` syncs nightly: it uploads the English, then
+The CS Unplugged translators work in
+[its Crowdin project](https://crowdin.com/project/cs-unplugged). This repository
+is ready to sync with it: `crowdin.yml` maps the English files (the content MDX
+and YAML, and the English catalogue) to each language's directory, and
+`.github/workflows/crowdin.yml` syncs nightly: it uploads the English, then
 opens one pull request with every language's approved translations.
 
 Translations happen in the Django repository, and this workflow does nothing. A
@@ -166,7 +166,7 @@ Crowdin project manager would switch the project over, once:
 The translations here come from the Django repository:
 
 ```bash
-pnpm run port:translations <path to uccser/cs-unplugged>/csunplugged
+pnpm run port:translations <path to the original repository>/csunplugged
 ```
 
 `scripts/port-translations.ts` replaces every locale directory under
@@ -176,7 +176,7 @@ run it again.
 ## At a distance
 
 ```bash
-pnpm run port:at-a-distance <path to uccser/cs-unplugged>/csunplugged
+pnpm run port:at-a-distance <path to the original repository>/csunplugged
 pnpm run pdfs:at-a-distance   # against `pnpm run preview`; writes out/slides/
 ```
 
@@ -191,7 +191,7 @@ The PDFs are generated offline by the Django site's own generator classes and
 served from a bucket; they are never committed and never part of the built site.
 
 ```bash
-uv run scripts/printables/generate.py <path to uccser/cs-unplugged>/csunplugged <resource-slug>
+uv run scripts/printables/generate.py <path to the original repository>/csunplugged <resource-slug>
 ```
 
 This writes every option combination to `out/resources/<slug>/`, with the
