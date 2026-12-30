@@ -14,16 +14,18 @@ The port serves the same content, at the same addresses, from files built ahead
 of time instead of from a Django server and database. It is built with
 [Astro](https://astro.build) and
 [astro-theme-university](https://github.com/ANUcybernetics/astro-theme-university).
-It covers the seven topics, the at-home activities, the at-a-distance lessons and
-their slide decks, and the general pages, in the original site's six languages:
-English, German, Spanish, French, te reo Māori and simplified Chinese.
+It covers the seven topics, the at-home activities, the at-a-distance lessons
+and their slide decks, and the general pages, in the original site's six
+languages: English, German, Spanish, French, te reo Māori and simplified
+Chinese.
 
 ## Credits
 
 CS Unplugged was founded by Tim Bell, Ian Witten and Michael Fellows. The
 [people page](https://www.csunplugged.org/en/people/) names the writers,
 illustrators, developers and translators who made the material and the website,
-and [the original repository](https://github.com/uccser/cs-unplugged/graphs/contributors)
+and
+[the original repository](https://github.com/uccser/cs-unplugged/graphs/contributors)
 has the history of their work, which this one does not carry.
 
 These parts come from that repository:
@@ -36,25 +38,27 @@ These parts come from that repository:
 
 The port changed these things:
 
-- the text is converted from Markdown with Verto tags to MDX, and the slide decks
-  from Django templates to HTML; photos of the at-home steps are scaled down
+- the text is converted from Markdown with Verto tags to MDX, and the slide
+  decks from Django templates to HTML; photos of the at-home steps are scaled
+  down
 - programs in "Plugging it in" run in the browser, not on a server, and attempts
   are saved in the browser
 - the layout, navigation and search are new, as is some interface text
 - the at-home and at-a-distance lessons have a duration, age group and topics.
   The original does not give these, so some are estimates that the content team
   has not checked (`src/content/structure/lesson-metadata.yaml`)
-- the banner illustrations (`src/assets/img/heroes/`) were generated for the port
-  with an AI image model, using the original illustrations as a style reference.
-  They are not the work of the CS Unplugged illustrators
+- the banner illustrations (`src/assets/img/heroes/`) were generated for the
+  port with an AI image model, using the original illustrations as a style
+  reference. They are not the work of the CS Unplugged illustrators
 
 Please report problems with the port here, and problems with the lessons or the
-live site to [the original project](https://github.com/uccser/cs-unplugged/issues).
+live site to
+[the original project](https://github.com/uccser/cs-unplugged/issues).
 
 ## Commands
 
-Node, pnpm and uv come from `mise.toml` (`mise install`, then prefix commands with
-`mise exec --`).
+Node, pnpm and uv come from `mise.toml` (`mise install`, then prefix commands
+with `mise exec --`).
 
 ```bash
 pnpm install
@@ -114,50 +118,48 @@ The other sections have their own scripts, run the same way:
 
 ## Translations
 
-Every route is built once per locale (`LOCALES` in `src/lib/content.ts`), at
-the Django site's URL prefixes (`/de/`, `/zh-hans/`); the content directories
-keep Crowdin's names (`zh_Hans`).
+Every route is built once per locale (`LOCALES` in `src/lib/content.ts`), at the
+Django site's URL prefixes (`/de/`, `/zh-hans/`); the content directories keep
+Crowdin's names (`zh_Hans`).
 
 - Content text is the locale's copy of the English file. Where a locale has
-  none, the page shows the English under a notice, marked `lang="en"`, names
-  the English page as its canonical URL and stays out of that language's search
-  index. A
-  translated YAML file is read over the English one, entry by entry, so a
-  translation that predates an entry still loads.
+  none, the page shows the English under a notice, marked `lang="en"`, names the
+  English page as its canonical URL and stays out of that language's search
+  index. A translated YAML file is read over the English one, entry by entry, so
+  a translation that predates an entry still loads.
 - Interface strings go through `t(locale, msgid)` (`src/lib/i18n.ts`), which
   reads the gettext catalogues in `src/locale/`. The key is the English msgid,
   as on the Django site, so upstream's translations carry over; `ALIASES`
   (`src/lib/msgids.ts`) maps this site's wording to upstream's where the two
   differ only slightly. A string with no translation stays English.
-- `pnpm run i18n:extract` writes the English catalogue from the msgids the
-  code uses, and `pnpm run check` fails when it is out of date. Where `t()`
-  takes a variable, mark the strings it can be with `msg()`.
+- `pnpm run i18n:extract` writes the English catalogue from the msgids the code
+  uses, and `pnpm run check` fails when it is out of date. Where `t()` takes a
+  variable, mark the strings it can be with `msg()`.
 - Upstream's general pages were templates, so their translations are in the
-  catalogues; the port rebuilds each locale's copy of them from the English
-  MDX, paragraph by paragraph.
+  catalogues; the port rebuilds each locale's copy of them from the English MDX,
+  paragraph by paragraph.
 - The printable PDFs and the at-a-distance slides are English in every locale.
 
 ### Crowdin
 
 The CS Unplugged translators work on Crowdin
 ([translate.csunplugged.org](https://translate.csunplugged.org)). This
-repository is ready to sync with it: `crowdin.yml` maps the English files (the content MDX and
-YAML, and the English catalogue) to each language's directory, and
-`.github/workflows/crowdin.yml` syncs nightly: it uploads the English, then
+repository is ready to sync with it: `crowdin.yml` maps the English files (the
+content MDX and YAML, and the English catalogue) to each language's directory,
+and `.github/workflows/crowdin.yml` syncs nightly: it uploads the English, then
 opens one pull request with every language's approved translations.
 
 Translations happen in the Django repository, and this workflow does nothing. A
 Crowdin project manager would switch the project over, once:
 
 1. Set the workflow's variable and secret (its header lists them).
-2. Upload this repository's sources and the existing translations, so they
-   are attached to the new files rather than only suggested by translation
-   memory:
+2. Upload this repository's sources and the existing translations, so they are
+   attached to the new files rather than only suggested by translation memory:
    `crowdin upload sources && crowdin upload translations --auto-approve-imported`
-   (the [Crowdin CLI](https://crowdin.github.io/crowdin-cli/), with the same
-   two values in the environment).
-3. Check a few MDX files in Crowdin's editor: components (`<Panel>`,
-   `<Figure>`) should show as tags, not text to translate.
+   (the [Crowdin CLI](https://crowdin.github.io/crowdin-cli/), with the same two
+   values in the environment).
+3. Check a few MDX files in Crowdin's editor: components (`<Panel>`, `<Figure>`)
+   should show as tags, not text to translate.
 4. Delete the Django repository's files from the Crowdin project, or stop its
    sync, so the two don't both upload sources.
 
@@ -207,11 +209,11 @@ repository variable and secrets it needs.
 
 The licences are the original project's:
 
-- content is
-  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-  (`LICENCE-CONTENT`), by the University of Canterbury Computer Science Education
-  Research Group and the CS Unplugged contributors, with the changes listed under
-  [Credits](#credits). The banner illustrations are shared under the same licence
+- content is [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+  (`LICENCE-CONTENT`), by the University of Canterbury Computer Science
+  Education Research Group and the CS Unplugged contributors, with the changes
+  listed under [Credits](#credits). The banner illustrations are shared under
+  the same licence
 - code is [MIT](https://opensource.org/licenses/MIT) (`LICENCE`)
 - third-party software, fonts and logos keep their own licences
   (`LICENCE-THIRD-PARTY`)
