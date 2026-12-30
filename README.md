@@ -8,16 +8,13 @@ the work of the CS Unplugged team at the
 their contributors. Their source is
 [unplugged-fellowship/cs-unplugged](https://github.com/unplugged-fellowship/cs-unplugged).
 
-The live site is still [www.csunplugged.org](https://www.csunplugged.org).
-
 The port serves the same content, at the same addresses, from files built ahead
 of time instead of from a Django server and database. It is built with
 [Astro](https://astro.build) and
 [astro-theme-university](https://github.com/ANUcybernetics/astro-theme-university).
-It covers the seven topics, the at-home activities, the at-a-distance lessons
-and their slide decks, and the general pages, in the original site's six
-languages: English, German, Spanish, French, te reo Māori and simplified
-Chinese.
+It covers the topics, the at-home activities, the at-a-distance lessons and
+their slide decks, and the general pages, in the original site's languages:
+English, German, Spanish, French, te reo Māori and simplified Chinese.
 
 ## Credits
 
@@ -78,9 +75,8 @@ public URL of the bucket that holds the printable PDFs.
   cases) and `en/` is the text. A translation is the same tree under its own
   locale directory; text that is missing falls back to English.
   `src/lib/content.ts` joins the two.
-- The text is MDX. The verto tags of the Django site (`{panel}`, `{image}`,
-  `{iframe}`, `{video}`, `{glossary-link}`) are components in
-  `src/components/verto/`.
+- The text is MDX. The verto tags of the Django site (such as `{panel}` and
+  `{video}`) are components in `src/components/verto/`.
 - Every page keeps the URL it had on the Django site. `public/_redirects` holds
   the server-side redirects: addresses with no language, URLs that were already
   deprecated, and Scratch-only lessons, which have no code editor page.
@@ -149,8 +145,8 @@ and YAML, and the English catalogue) to each language's directory, and
 `.github/workflows/crowdin.yml` syncs nightly: it uploads the English, then
 opens one pull request with every language's approved translations.
 
-For now, translations happen in the Django repository, so this workflow does
-nothing. A Crowdin project manager would switch the project over, once:
+Until a Crowdin project manager switches the project over, translations happen
+in the Django repository and this workflow does nothing. To switch over, once:
 
 1. Set the workflow's variable and secret (its header lists them).
 2. Upload this repository's sources and the existing translations, so they are
@@ -180,9 +176,9 @@ pnpm run port:at-a-distance <path to the original repository>/csunplugged
 pnpm run pdfs:at-a-distance   # against `pnpm run preview`; writes out/slides/
 ```
 
-The port script also converts the nine reveal.js decks from Django templates to
-HTML fragments (`src/content/en/at-a-distance/<lesson>/slides.html`). The slides
-and speaker-notes PDFs go to the printables bucket: upload `out/slides/` to
+The port script also converts the reveal.js decks from Django templates to HTML
+fragments (`src/content/en/at-a-distance/<lesson>/slides.html`). The slides and
+speaker-notes PDFs go to the printables bucket: upload `out/slides/` to
 `<bucket>/slides/`.
 
 ## Printables
