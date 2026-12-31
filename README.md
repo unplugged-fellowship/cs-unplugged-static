@@ -54,8 +54,8 @@ live site to
 
 ## Setup
 
-Node, pnpm and uv come from `mise.toml` (`mise install`, then prefix commands
-with `mise exec --`).
+Node, pnpm and uv come from `mise.toml` (`mise trust`, `mise install`, then
+prefix commands with `mise exec --`).
 
 ```bash
 pnpm install

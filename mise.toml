@@ -3,3 +3,8 @@ node = "26"
 pnpm = "latest"
 # scripts/printables/ runs with uv
 uv = "latest"
+
+[env]
+# Ben's encrypted API keys. On any other machine the files don't exist, and mise
+# skips them.
+_.file = [{ path = "~/.dotfiles/private/secrets/cloudflare.env.json", redact = true }]
