@@ -1,30 +1,7 @@
-import { rename, rmdir } from "node:fs/promises";
-import type { AstroIntegration } from "astro";
 import { defineConfig, fontProviders } from "astro/config";
 import universityTheme from "astro-theme-university";
 import { remarkHeadingOrder } from "./src/lib/remark-heading-order";
 import { remarkScratch } from "./src/lib/remark-scratch";
-
-// Cloudflare answers a missing URL with the nearest 404.html above it, but
-// Astro writes that file only for the root 404 page; a language's is built as
-// <locale>/404/index.html and moved here.
-const localised404s: AstroIntegration = {
-  name: "localised-404s",
-  hooks: {
-    "astro:build:done": async ({ dir, pages }) => {
-      const localised = pages.filter(({ pathname }) => /^[\w-]+\/404\/$/.test(pathname));
-      await Promise.all(
-        localised.map(async ({ pathname }) => {
-          await rename(
-            new URL(`${pathname}index.html`, dir),
-            new URL(`${pathname.slice(0, -1)}.html`, dir),
-          );
-          await rmdir(new URL(pathname, dir));
-        }),
-      );
-    },
-  },
-};
 
 export default defineConfig({
   site: process.env.SITE_URL ?? "https://www.csunplugged.org",
@@ -59,7 +36,6 @@ export default defineConfig({
     },
   ],
   integrations: [
-    localised404s,
     universityTheme({
       name: "CS Unplugged",
       brandCss: "/src/styles/brand.css",

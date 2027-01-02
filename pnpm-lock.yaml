@@ -31,8 +31,8 @@ importers:
         specifier: ^7.5.2
         version: 7.5.2(@astrojs/markdown-remark@7.4.0(supports-color@10.2.2))(@types/node@26.6.5)(@typescript-eslint/types@8.73.0)(esbuild@0.28.2)(yaml@2.9.1)
       astro-theme-university:
-        specifier: github:ANUcybernetics/astro-theme-university#v0.26.2
-        version: https://codeload.github.com/ANUcybernetics/astro-theme-university/tar.gz/0c4d15956731c0297d8c3ce3e43a0200e48ab596(@astrojs/markdown-satteri@0.5.0)(@iconify-json/iconoir@1.2.12)(astro@7.5.2(@astrojs/markdown-remark@7.4.0(supports-color@10.2.2))(@types/node@26.6.5)(@typescript-eslint/types@8.73.0)(esbuild@0.28.2)(yaml@2.9.1))(lightningcss@1.33.0)(pagefind@1.6.0)(supports-color@10.2.2)
+        specifier: github:ANUcybernetics/astro-theme-university#v0.27.0
+        version: https://codeload.github.com/ANUcybernetics/astro-theme-university/tar.gz/26eb46264686b24f03a59abba0d68758ebc6bcd1(@astrojs/markdown-satteri@0.5.0)(@iconify-json/iconoir@1.2.12)(astro@7.5.2(@astrojs/markdown-remark@7.4.0(supports-color@10.2.2))(@types/node@26.6.5)(@typescript-eslint/types@8.73.0)(esbuild@0.28.2)(yaml@2.9.1))(lightningcss@1.33.0)(pagefind@1.6.0)(supports-color@10.2.2)
       blockly:
         specifier: ^13.5.1
         version: 13.5.1(jsdom@31.0.1)
@@ -2004,9 +2004,9 @@ packages:
     resolution: {integrity: sha512-0848V2WZuTPhqGSqLeZimLJZ5wmamMtWYzvA2kvg8s2DrUPZ3/nrTcHJWN0eJHt62jy7uvNxgTNiUJGIr7JNxg==}
     engines: {node: '>=22.12.0'}
 
-  astro-theme-university@https://codeload.github.com/ANUcybernetics/astro-theme-university/tar.gz/0c4d15956731c0297d8c3ce3e43a0200e48ab596:
-    resolution: {gitHosted: true, integrity: sha512-PBmSt4EVizvsz4KA/oHzXiDpRWJiItAtH0CqT311jOvPSIl1iK8CQy1G9F0zNjwcgCUlk7O8Dw7NgPp/hZ1yjg==, tarball: https://codeload.github.com/ANUcybernetics/astro-theme-university/tar.gz/0c4d15956731c0297d8c3ce3e43a0200e48ab596}
-    version: 0.26.2
+  astro-theme-university@https://codeload.github.com/ANUcybernetics/astro-theme-university/tar.gz/26eb46264686b24f03a59abba0d68758ebc6bcd1:
+    resolution: {gitHosted: true, integrity: sha512-8689ygZM7/703CKSoFOIY/Zh/ftZUHn5Z0YWnQ9as6vIfgzc21hwJE+AE4/Rt8YbkQToEn/Gd2PLIo0BR5xFvA==, tarball: https://codeload.github.com/ANUcybernetics/astro-theme-university/tar.gz/26eb46264686b24f03a59abba0d68758ebc6bcd1}
+    version: 0.27.0
     engines: {node: '>=24', pnpm: '>=11'}
     peerDependencies:
       '@iconify-json/iconoir': ^1.2.0
@@ -5683,7 +5683,7 @@ snapshots:
       '@iconify/types': 2.0.0
       '@iconify/utils': 3.1.7
 
-  astro-theme-university@https://codeload.github.com/ANUcybernetics/astro-theme-university/tar.gz/0c4d15956731c0297d8c3ce3e43a0200e48ab596(@astrojs/markdown-satteri@0.5.0)(@iconify-json/iconoir@1.2.12)(astro@7.5.2(@astrojs/markdown-remark@7.4.0(supports-color@10.2.2))(@types/node@26.6.5)(@typescript-eslint/types@8.73.0)(esbuild@0.28.2)(yaml@2.9.1))(lightningcss@1.33.0)(pagefind@1.6.0)(supports-color@10.2.2):
+  astro-theme-university@https://codeload.github.com/ANUcybernetics/astro-theme-university/tar.gz/26eb46264686b24f03a59abba0d68758ebc6bcd1(@astrojs/markdown-satteri@0.5.0)(@iconify-json/iconoir@1.2.12)(astro@7.5.2(@astrojs/markdown-remark@7.4.0(supports-color@10.2.2))(@types/node@26.6.5)(@typescript-eslint/types@8.73.0)(esbuild@0.28.2)(yaml@2.9.1))(lightningcss@1.33.0)(pagefind@1.6.0)(supports-color@10.2.2):
     dependencies:
       '@astro-community/astro-embed-youtube': 0.5.10
       '@astrojs/markdown-remark': 7.4.0(supports-color@10.2.2)
@@ -5704,7 +5704,7 @@ snapshots:
       remark-custom-heading-id: 2.0.0
       remark-directive: 4.0.0(supports-color@10.2.2)
       remark-smartypants: 3.1.0
-      shiki: 4.6.0
+      shiki: 4.6.1
       unified: 11.0.5
       unist-util-visit: 5.2.0
       yaml: 2.9.1
@@ -6613,7 +6613,7 @@ snapshots:
       parse5-parser-stream: 8.1.1
       saxes: 6.0.0
       tough-cookie: 6.0.2
-      undici: 8.12.4
+      undici: 8.13.1
       w3c-xmlserializer: 6.0.0
       webidl-conversions: 8.0.1
       whatwg-mimetype: 5.0.0

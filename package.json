@@ -32,7 +32,7 @@
     "@codemirror/view": "^6.44.3",
     "@iconify-json/iconoir": "^1.2.12",
     "astro": "^7.5.2",
-    "astro-theme-university": "github:ANUcybernetics/astro-theme-university#v0.26.2",
+    "astro-theme-university": "github:ANUcybernetics/astro-theme-university#v0.27.0",
     "blockly": "^13.5.1",
     "codemirror": "^6.0.2",
     "hast-util-from-html": "^2.1.0",

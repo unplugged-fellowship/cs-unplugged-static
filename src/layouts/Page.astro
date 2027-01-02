@@ -52,7 +52,10 @@ const available = LOCALES.filter(
   (other) => other === DEFAULT_LOCALE || !text || isTranslated(other, text),
 );
 const fallback = !available.includes(locale);
-const absolute = (other: Locale) => new URL(localeUrl(other), Astro.site).href;
+const alternates = [
+  ...available.map((other) => ({ hreflang: LANGUAGES[other].lang, href: localeUrl(other) })),
+  { hreflang: "x-default", href: localeUrl(DEFAULT_LOCALE) },
+];
 const heroImage = hero ? image(hero) : undefined;
 const heroProps =
   hero && heroImage
@@ -69,6 +72,8 @@ const mainAttrs =
   {mainAttrs}
   {...heroProps}
   unlisted={notFound}
+  canonical={fallback ? localeUrl(DEFAULT_LOCALE) : undefined}
+  {alternates}
 >
   <Fragment slot="head">
     {strings && (
@@ -79,15 +84,6 @@ const mainAttrs =
           Object.fromEntries(CLIENT_STRINGS[strings].map((msgid) => [msgid, t(locale, msgid)])),
         )}
       />
-    )}
-    {fallback && <link rel="canonical" href={absolute(DEFAULT_LOCALE)} />}
-    {!notFound && (
-      <>
-        {available.map((other) => (
-          <link rel="alternate" hreflang={LANGUAGES[other].lang} href={absolute(other)} />
-        ))}
-        <link rel="alternate" hreflang="x-default" href={absolute(DEFAULT_LOCALE)} />
-      </>
     )}
   </Fragment>
   {breadcrumbs.length > 0 && (
